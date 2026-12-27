@@ -1,9 +1,6 @@
-import fs from "node:fs";
-const input = process.env.MAKEFUN_INPUT_DIR || "/input";
-const output = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-const file = fs.readdirSync(input)[0];
-const text = fs.readFileSync(input + "/" + file, "utf8");
-const swapped = text.replace(/[a-zA-Z]/g, (letter) =>
-  letter === letter.toUpperCase() ? letter.toLowerCase() : letter.toUpperCase()
-);
-fs.writeFileSync(output + "/" + file.replace(".in", ".out"), swapped);
+import fs from "fs";
+const i = process.env.MAKEFUN_INPUT_DIR || "/input";
+const o = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+const f = fs.readdirSync(i)[0];
+const d = fs.readFileSync(i + "/" + f);
+fs.writeFileSync(o + "/" + f.replace(".in", ".out"), d.map((b) => (b | 32) > 96 && (b | 32) < 123 ? b ^ 32 : b));
